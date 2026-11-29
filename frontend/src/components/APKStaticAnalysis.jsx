@@ -933,7 +933,11 @@ export default function APKStaticAnalysis() {
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                     <strong>{item.package_name || "Unknown Package"}</strong>
                     <span className={`sc-severity-pill sc-severity-pill--${item.indicator_level === "many_indicators" ? "high" : item.indicator_level === "some_indicators" ? "medium" : "low"}`}>
-                      {item.indicator_level.replace("_", " ")}
+                      {item.indicator_level === "many_indicators"
+  ? "High"
+  : item.indicator_level === "some_indicators"
+    ? "Medium"
+    : "Low"}
                     </span>
                   </div>
                   <span style={{ fontSize: "var(--sc-text-xs)", color: "var(--sc-text-muted)" }}>
